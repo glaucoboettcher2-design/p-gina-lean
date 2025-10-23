@@ -15,6 +15,11 @@
             box-sizing: border-box;
         }
 
+        html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
         :root {
             --black: #000000;
             --white: #FFFFFF;
@@ -29,7 +34,9 @@
             color: var(--black);
             background: var(--white);
             overflow-x: hidden;
+            width: 100%;
             line-height: 1.6;
+            position: relative;
         }
 
         /* Smooth Scroll */
@@ -108,6 +115,8 @@
             background-attachment: fixed;
             padding: 8rem 0 4rem;
             text-align: center;
+            overflow-x: hidden;
+            width: 100%;
         }
 
         .hero-content {
@@ -116,6 +125,7 @@
             padding: 0 5%;
             color: white;
             animation: fadeInUp 1s ease;
+            width: 100%;
         }
 
         .hero h1 {
@@ -124,6 +134,7 @@
             letter-spacing: -0.02em;
             margin-bottom: 1.5rem;
             line-height: 1.1;
+            word-wrap: break-word;
         }
 
         .hero h1 strong {
@@ -136,6 +147,7 @@
             margin-bottom: 3rem;
             opacity: 0.95;
             font-weight: 300;
+            word-wrap: break-word;
         }
 
         .cta-primary {
@@ -210,6 +222,7 @@
             padding: 6rem 5%;
             max-width: 100%;
             margin: 0;
+            overflow-x: hidden;
         }
 
         .section-title {
@@ -218,6 +231,7 @@
             text-align: center;
             margin-bottom: 1rem;
             letter-spacing: -0.02em;
+            word-wrap: break-word;
         }
 
         .section-subtitle {
@@ -226,6 +240,7 @@
             color: #666;
             margin-bottom: 4rem;
             font-weight: 300;
+            word-wrap: break-word;
         }
 
         /* Benefits Section */
@@ -238,6 +253,8 @@
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 3rem;
             margin-top: 4rem;
+            width: 100%;
+            max-width: 100%;
         }
 
         .benefit-item {
@@ -245,6 +262,7 @@
             padding: 2rem;
             transition: transform 0.3s ease;
             width: 100%;
+            max-width: 100%;
         }
 
         .benefit-item:hover {
@@ -304,6 +322,8 @@
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2.5rem;
             margin-top: 3rem;
+            width: 100%;
+            max-width: 100%;
         }
 
         .service-card {
@@ -314,6 +334,7 @@
             transition: all 0.4s ease;
             cursor: pointer;
             width: 100%;
+            max-width: 100%;
         }
 
         .service-card:hover {
@@ -434,11 +455,13 @@
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            width: 100%;
         }
 
         .comparison-table table {
             width: 100%;
             border-collapse: collapse;
+            table-layout: fixed;
         }
 
         .comparison-table th,
@@ -675,33 +698,55 @@
 
         /* Responsive */
         @media (max-width: 768px) {
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
+                max-width: 100vw;
+            }
+
             header {
                 padding: 1rem 0;
+                width: 100%;
             }
 
             .header-content {
                 padding: 0 5%;
+                width: 100%;
             }
 
             .logo-header {
                 height: 30px;
+                max-width: 150px;
             }
 
             .header-cta {
                 padding: 0.6rem 1rem;
                 font-size: 0.8rem;
+                white-space: nowrap;
             }
 
             .hero {
                 padding: 6rem 0 3rem;
+                width: 100%;
             }
 
             .hero-content {
                 padding: 0 5%;
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.8rem, 8vw, 2.5rem);
+                word-break: break-word;
+            }
+
+            .hero p {
+                font-size: clamp(1rem, 4vw, 1.2rem);
             }
 
             section {
                 padding: 4rem 5%;
+                width: 100%;
             }
 
             .benefits-grid,
@@ -709,15 +754,31 @@
             .testimonials {
                 grid-template-columns: 1fr;
                 gap: 2rem;
+                width: 100%;
             }
 
             .comparison-table {
-                font-size: 0.9rem;
+                font-size: 0.85rem;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
             }
 
             .comparison-table th,
             .comparison-table td {
-                padding: 1rem;
+                padding: 0.75rem 0.5rem;
+                font-size: 0.85rem;
+                word-break: break-word;
+            }
+
+            .comparison-table td:first-child {
+                min-width: 80px;
+            }
+
+            .cta-primary {
+                font-size: 1rem;
+                padding: 1rem 2rem;
+                white-space: normal;
+                text-align: center;
             }
 
             .whatsapp-fixed {
@@ -725,6 +786,19 @@
                 height: 55px;
                 bottom: 1.5rem;
                 right: 1.5rem;
+            }
+
+            .faq {
+                padding: 3rem 5%;
+            }
+
+            * {
+                max-width: 100%;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
             }
         }
     </style>
